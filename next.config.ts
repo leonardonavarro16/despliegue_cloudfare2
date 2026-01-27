@@ -1,12 +1,12 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
-output: 'export',
-basePath: '/my-app',
-assetPrefix: '/my-app',
-images: {
-  unoptimized: true,
-},
-};
+  output: 'export',
+  basePath: '/despliegue_cloudfare',
+  assetPrefix: '/despliegue_cloudfare/',
+  images: {
+    unoptimized: true,
+  },
+}
 
-export default nextConfig;
+export default nextConfig
