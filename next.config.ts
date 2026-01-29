@@ -1,12 +1,15 @@
-import type { NextConfig } from 'next'
+import type { NextConfig } from "next";
+
+const isGithub = process.env.DEPLOY_TARGET === "github";
+const repo = "despliegue_cloudfare2";
 
 const nextConfig: NextConfig = {
-  output: 'export',
-  basePath: '/despliegue_cloudfare',
-  assetPrefix: '/despliegue_cloudfare/',
-  images: {
-    unoptimized: true,
-  },
-}
+  output: "export",
+  trailingSlash: true,
+  images: { unoptimized: true },
+  ...(isGithub
+    ? { basePath: `/${repo}`, assetPrefix: `/${repo}/` }
+    : {}),
+};
 
-export default nextConfig
+export default nextConfig;
